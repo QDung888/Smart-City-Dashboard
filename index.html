@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart City Dashboard</title>
+    <!-- General styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=water_drop" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">Smart City<br>
+              <span>PUNE</span>
+              <div class="clock-container">
+              <canvas id="analogClock" width="200" height="200"></canvas>
+              </div>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active">🌤️ Weather</a>
+                <a href="Home.html"><img src="images/house.png" alt="Humidity" width="20" height="20"> Home</a>
+                <a href="Audio.html">🔊 Audio</a>
+                
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Smart City Dashboard</h1>
+                <input type="text" id="search-box" placeholder="Tìm kiếm trên google...">
+            </header>
+
+            <section class="top-cards">
+                <div class="card weather">
+                  <h3>Today's Weather</h3>
+                  <p id="weather-desc"></p>
+                </div>
+                <div class="card wind">
+                  <h3>Wind</h3>
+                  <p id="wind-speed"></p>
+                </div>
+                <div class="card temp">
+                  <h3>Temperature</h3>
+                  <p id="temp-value"></p>
+                </div>
+                <div class="card humidity">
+                  <h3>Humidity</h3>
+                  <p id="humidity-value"><i class="fa-solid fa-water" style="color: #74C0FC;"></i></p>
+                </div>
+            </section>
+
+            <section class="middle-section">
+                <div class="map">
+                    <h3>Sensor Map</h3>
+                    <div id="map" class="map"></div>
+                </div>
+                <div class="sensor-table">
+                    <h3>Sensor Data</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Areas</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sensor-data"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bottom-section">
+                <h3>Weather Graph</h3>
+                <canvas id="weatherChart"></canvas>
+                <h3>Device Usage (weekly)</h3>
+                <canvas id="usageChart"></canvas>
+                <h3>Daily Time Allocation</h3>
+                <canvas id="timePieChart"></canvas>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-analytics.js"></script>
+    <script>
+        var firebaseConfig = {
+            apiKey: "AIzaSyD3tS02kyVmmoLMYJYSSsIoeUx3uVw0yeE",
+            authDomain: "lab3-aeae6.firebaseapp.com",
+            databaseURL: "https://lab3-aeae6-default-rtdb.firebaseio.com",
+            projectId: "lab3-aeae6",
+            storageBucket: "lab3-aeae6.firebasestorage.app",
+            messagingSenderId: "83643886864",
+            appId: "1:83643886864:web:ee0d21ab473c283c444995",
+            measurementId: "G-EMW4DHTR56"
+        };
+        firebase.initializeApp(firebaseConfig);
+        firebase.analytics();
+    </script>
+    <!-- Main scripts -->
+    <script src="script.js"></script>
+    
+
+</body>
+</html>

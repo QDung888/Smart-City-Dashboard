@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart City – Home Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <!-- chung style của weather và home -->
+  <link rel="stylesheet" href="style.css">   
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+            <div class="logo">Smart City<br>
+              <span>PUNE</span>
+              <div class="clock-container">
+              <canvas id="analogClock" width="200" height="200"></canvas>
+              </div>
+            </div>
+            <nav class="menu">
+                <a href="index.html">🌤️ Weather</a>
+                <a href="Home.html" class="active"><img src="images/house.png" alt="Humidity" width="20" height="20"> Home</a>
+                <a href="Audio.html">🔊 Audio</a>
+            </nav>
+
+        </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1>Home Device Control</h1>
+      <div class="device-container">
+        <!-- Curtain -->
+        <div class="device">
+            <!-- Curtain -->
+            <img id="curtainImg" class="icon" src="images/curtain_off.png" alt="Rèm Cửa" width="64" height="64">
+            <h3>Rèm Cửa</h3>
+            <label class="switch">
+                <input type="checkbox" id="curtainSwitch">
+                <span class="slider"></span>
+            </label>
+            </div>
+
+            <div class="device">
+            <!-- Light -->
+            <img id="lightImg" class="icon" src="images/light_off.png" alt="Bóng Đèn" width="64" height="64">
+            <h3>Bóng Đèn</h3>
+            <label class="switch">
+                <input type="checkbox" id="lightSwitch">
+                <span class="slider"></span>
+            </label>
+            </div>
+
+            <div class="device">
+            <!-- AC -->
+            <img id="acImg" class="icon" src="images/ac_off.png" alt="Máy Lạnh" width="64" height="64">
+            <h3>Máy Lạnh</h3>
+            <label class="switch">
+                <input type="checkbox" id="acSwitch">
+                <span class="slider"></span>
+            </label>
+            </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-database.js"></script>
+<!-- TODO: Add SDKs for Firebase products that you want to use
+        https://firebase.google.com/docs/web/setup#available-libraries -->
+<script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-analytics.js"></script>
+
+<script>
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    var firebaseConfig = {
+        apiKey: "AIzaSyD3tS02kyVmmoLMYJYSSsIoeUx3uVw0yeE",
+        authDomain: "lab3-aeae6.firebaseapp.com",
+        databaseURL: "https://lab3-aeae6-default-rtdb.firebaseio.com",
+        projectId: "lab3-aeae6",
+        storageBucket: "lab3-aeae6.firebasestorage.app",
+        messagingSenderId: "83643886864",
+        appId: "1:83643886864:web:ee0d21ab473c283c444995",
+        measurementId: "G-EMW4DHTR56"
+      };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    firebase.analytics();
+</script>
+
+</script>
+
+  <script src="home.js"></script>
+
+</body>
+</html>

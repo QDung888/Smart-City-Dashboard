@@ -1,0 +1,303 @@
+/* ==========================================
+   style.css - Reorganized with Sections & Comments
+   ========================================== */
+
+/* ---------- 1. Reset & Base Styles ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #1E1E1E;
+  color: white;
+}
+
+/* ---------- 2. Layout Containers ---------- */
+.container {
+  display: flex;
+  height: 100vh;
+}
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ---------- 3. Sidebar Styles (All Pages) ---------- */
+.sidebar {
+  width: 250px;
+  background: #2D2D2D;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* logo top, menu centered */
+  padding: 20px;
+  height: 100vh;
+}
+.sidebar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+.sidebar .logo span {
+  font-size: 16px;
+}
+
+/* Menu: center vertically between logo & hidden bottom-menu */
+.menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.menu a {
+  color: white;
+  padding: 10px;
+  text-decoration: none;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.menu a.active,
+.menu a:hover {
+  background: #3D3D3D;
+}
+
+/* Hide bottom-menu for all pages */
+.bottom-menu {
+  display: none;
+}
+
+/* ---------- 4. Header & Utility ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* Card & Sections common to Weather Dashboard
+   (index.html) */
+.top-cards {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+}
+.card {
+  flex: 1;
+  background: #2D2D2D;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+.middle-section {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+}
+.map {
+  height: 300px;
+  width: 800px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.sensor-table table {
+  width: 100%;
+  margin-top: 10px;
+}
+.sensor-table th,
+.sensor-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #444;
+}
+.bottom-section {
+  margin-top: 30px;
+  background: #2D2D2D;
+  padding: 20px;
+  border-radius: 10px;
+}
+/* ===== Analog Clock Styles ===== */
+.clock-container {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;           /* căn giữa ngang */
+  padding: 20px 0;
+}
+#analogClock {
+  background: #2D2D2D;      /* nền đồng hồ */
+  border: 8px solid #3D3D3D;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5),
+              0 4px 8px rgba(0,0,0,0.3);
+}
+
+
+/* ========= SECTION: Home.html Styles ========= */
+/* Controls for devices on Home.html */
+.device-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+.device {
+  background: #2D2D2D;
+  flex: 1 1 calc(33.333% - 40px);
+  max-width: 260px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform .2s;
+}
+.device:hover {
+  transform: translateY(-4px);
+}
+.device .icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+.device h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Toggle Switch shared */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #555;
+  border-radius: 34px;
+  transition: .4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background: #fff;
+  transition: .4s;
+  border-radius: 50%;
+}
+.switch input:checked + .slider {
+  background: #4CAF50;
+}
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Pie Chart specific to Home.html */
+#timePieChart {
+  width: 50% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ========= SECTION: Audio.html Styles ========= */
+/* Upload & Video Sections */
+.upload-section,
+.video-section {
+  background: #2D2D2D;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+.upload-section h3,
+.video-section h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #f0f0f0;
+}
+.upload-section input[type="file"],
+.video-section input[type="text"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #3D3D3D;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.upload-section #imagePreview {
+  max-width: 100%;
+  max-height: 300px;
+  border: 2px solid #444;
+  border-radius: 8px;
+}
+.video-section {
+  text-align: left;
+}
+.video-section button#loadVideoBtn {
+  padding: 8px 16px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #5A8DEE;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.video-section button#loadVideoBtn:hover {
+  background: #417BE0;
+}
+.video-section #videoContainer {
+  margin-top: 15px;
+}
+.video-section #videoContainer iframe {
+  width: 100%;
+  max-width: 560px;
+  height: 315px;
+  border-radius: 8px;
+  border: 2px solid #444;
+}
+
+/* Local Media Buttons & Containers */
+.media-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #5A8DEE;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+.media-btn:hover {
+  background: #417BE0;
+}
+
+/* Responsive tweaks for Audio.html */
+@media (max-width: 768px) {
+  .upload-section input[type="file"],
+  .video-section input[type="text"] {
+    max-width: 100%;
+  }
+  .video-section #videoContainer iframe {
+    height: calc(100vw * 315 / 560);
+  }
+}

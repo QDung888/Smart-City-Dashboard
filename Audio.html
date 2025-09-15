@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart City – Audio</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Nếu cần styling riêng, bạn có thể tái sử dụng upload/video styles từ style.css -->
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar chung -->
+    <aside class="sidebar">
+      <div class="logo">Smart City<br>
+        <span>PUNE</span>
+        <div class="clock-container">
+        <canvas id="analogClock" width="200" height="200"></canvas>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="index.html">🌤️ Weather</a>
+        <a href="Home.html"><img src="images/house.png" alt="Humidity" width="20" height="20"> Home</a>
+        <a href="Audio.html" class="active">🔊 Audio</a>
+      </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1>Media Controls</h1>
+
+      <!-- ===== Upload Image ===== -->
+      <section class="upload-section">
+        <h3>Upload Image</h3>
+        <input type="file" id="imageInput" accept="image/*">
+        <div id="imagePreviewContainer" style="margin-top: 10px;">
+          <img id="imagePreview" src="" alt="Preview" style="max-width: 100%; display: none;">
+        </div>
+      </section>
+
+      <!-- ===== YouTube Embed ===== -->
+      <section class="video-section">
+        <h3>Embed YouTube Video</h3>
+        <input type="text" id="videoUrlInput" placeholder="Paste YouTube URL here" style="width: 60%;">
+        <button id="loadVideoBtn">Load Video</button>
+        <div id="videoContainer" style="margin-top: 10px;"></div>
+      </section>
+
+      <!-- ===== Local Media ===== -->
+      <section class="local-media" style="margin-top: 30px; background: #2D2D2D; padding: 20px; border-radius: 10px;">
+        <h3>Local Image & Video</h3>
+        <button id="showImgBtn" class="media-btn">Hiển thị ảnh</button>
+        <div id="localImageContainer" style="margin-top: 10px;"></div>
+        <button id="showVideoBtn" class="media-btn" style="margin-top: 20px;">Hiển thị video</button>
+        <div id="localVideoContainer" style="margin-top: 10px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Chèn script chỉ cho media -->
+  <script>
+  // ==== 1. Image Uploader ====
+  const imageInput = document.getElementById('imageInput');
+  const imagePreview = document.getElementById('imagePreview');
+  imageInput.addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = evt => {
+      imagePreview.src = evt.target.result;
+      imagePreview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ==== 2. YouTube Embed ====
+  document.getElementById('loadVideoBtn').addEventListener('click', () => {
+    const url = document.getElementById('videoUrlInput').value.trim();
+    if (!url) return alert('Vui lòng nhập URL YouTube');
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\\?v=|embed\/|v\/))([\\w-]{11})/);
+    if (!m) return alert('URL YouTube không hợp lệ');
+    const embed = `https://www.youtube.com/embed/${m[1]}`;
+    document.getElementById('videoContainer').innerHTML = 
+      `<iframe width="560" height="315" src="${embed}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
+
+  // ==== 3. Local Media ====
+  document.getElementById('showImgBtn').addEventListener('click', () => {
+    document.getElementById('localImageContainer').innerHTML =
+      `<img src="images/chihbi.png" alt="Local Image" style="max-width:100%; border:2px solid #444; border-radius:8px;">`;
+  });
+  document.getElementById('showVideoBtn').addEventListener('click', () => {
+    document.getElementById('localVideoContainer').innerHTML =
+      `<video controls style="width:100%; max-width:560px; border:2px solid #444; border-radius:8px;">
+         <source src="video/ESP32-S3-Wroom.mp4" type="video/mp4">
+         Trình duyệt của bạn không hỗ trợ video.
+       </video>`;
+  });
+  </script>
+  <script src="home.js"></script>
+
+</body>
+</html>
